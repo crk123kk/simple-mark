@@ -1,0 +1,87 @@
+<view class="page">
+  <!-- 月份选择器 + 收支汇总 -->
+  <view class="header-card">
+    <view class="month-nav">
+      <view class="nav-btn" bindtap="onMonthChange" data-dir="prev">
+        <text class="nav-arrow">‹</text>
+      </view>
+      <text class="month-text">{{year}}年{{month}}月</text>
+      <view class="nav-btn" bindtap="onMonthChange" data-dir="next">
+        <text class="nav-arrow">›</text>
+      </view>
+    </view>
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="summary-label">收入</text>
+        <text class="summary-amount income">¥{{totalIncome}}</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">支出</text>
+        <text class="summary-amount expense">¥{{totalExpense}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view class="tab {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部</view>
+    <view class="tab {{filterType === 'income' ? 'active' : ''}}" bindtap="onFilterChange" data-type="income">收入</view>
+    <view class="tab {{filterType === 'expense' ? 'active' : ''}}" bindtap="onFilterChange" data-type="expense">支出</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{groupedBills.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text>本月暂无记录</text>
+    <text class="empty-hint">点击右下角 + 开始记账</text>
+  </view>
+
+  <!-- 账单列表 -->
+  <block wx:else>
+    <view class="day-group" wx:for="{{groupedBills}}" wx:key="date">
+      <view class="day-header">
+        <text class="day-date">{{item.date}}</text>
+        <text class="day-total {{item.dayTotal >= 0 ? 'income' : 'expense'}}">
+          {{item.dayTotal >= 0 ? '+' : ''}}{{item.dayTotal.toFixed(2)}}
+        </text>
+      </view>
+
+      <view class="bill-list card">
+        <view
+          class="bill-item"
+          wx:for="{{item.items}}"
+          wx:for-item="bill"
+          wx:key="_id"
+        >
+          <view class="bill-left">
+            <view class="bill-icon">{{bill.categoryInfo.icon}}</view>
+            <view class="bill-info">
+              <text class="bill-category">{{bill.categoryInfo.name}}</text>
+              <text class="bill-remark" wx:if="{{bill.remark}}">{{bill.remark}}</text>
+            </view>
+          </view>
+          <view class="bill-right">
+            <text class="bill-amount {{bill.type === 'income' ? 'income' : 'expense'}}">
+              {{bill.type === 'income' ? '+' : '-'}}¥{{bill.amount.toFixed(2)}}
+            </text>
+            <view class="bill-actions">
+              <text class="action-btn" bindtap="onEditBill" data-id="{{bill._id}}">编辑</text>
+              <text class="action-btn delete" bindtap="onDeleteBill" data-id="{{bill._id}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 添加按钮 -->
+  <view class="fab" bindtap="goAddBill">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

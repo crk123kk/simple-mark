@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <block wx:if="{{hasLogin}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <text class="user-desc">个人账本</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="avatar-placeholder">
+        <text>👤</text>
+      </view>
+      <view class="user-info">
+        <button
+          class="login-btn"
+          open-type="getUserInfo"
+          bindgetuserinfo="onGetUserInfo"
+        >点击登录</button>
+        <text class="user-desc">登录后同步数据</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="stats-row card">
+    <view class="stat-cell">
+      <text class="stat-num">{{totalBills}}</text>
+      <text class="stat-label">总记录</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-cell">
+      <text class="stat-num expense">{{thisMonthExpense}}</text>
+      <text class="stat-label">本月支出</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-group card">
+    <view class="menu-item" bindtap="onFeedback">
+      <text class="menu-icon">💬</text>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-divider"></view>
+    <view class="menu-item" bindtap="onAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 危险操作 -->
+  <view class="menu-group card">
+    <view class="menu-item danger" bindtap="onClearData">
+      <text class="menu-icon">🗑️</text>
+      <text class="menu-text danger">清除本月数据</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <text class="version">版本 1.0.0</text>
+</view>

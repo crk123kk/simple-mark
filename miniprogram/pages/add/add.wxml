@@ -1,0 +1,74 @@
+<view class="page">
+  <!-- 收支类型切换 -->
+  <view class="type-switch card">
+    <view
+      class="type-btn {{type === 'expense' ? 'active-expense' : ''}}"
+      bindtap="onTypeChange"
+      data-type="expense"
+    >支出</view>
+    <view
+      class="type-btn {{type === 'income' ? 'active-income' : ''}}"
+      bindtap="onTypeChange"
+      data-type="income"
+    >收入</view>
+  </view>
+
+  <!-- 金额输入 -->
+  <view class="amount-card card">
+    <text class="currency">¥</text>
+    <input
+      class="amount-input"
+      type="digit"
+      placeholder="0.00"
+      value="{{amount}}"
+      bindinput="onAmountInput"
+      focus="{{true}}"
+    />
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="card">
+    <text class="section-title">分类</text>
+    <view class="category-grid">
+      <view
+        class="category-item {{category === item.id ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="onCategoryChange"
+        data-id="{{item.id}}"
+      >
+        <text class="category-icon">{{item.icon}}</text>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注和日期 -->
+  <view class="card">
+    <view class="form-row">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{date}}" end="{{maxDate}}" bindchange="onDateChange">
+        <view class="form-value picker-value">
+          <text>{{date}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-divider"></view>
+    <view class="form-row">
+      <text class="form-label">备注</text>
+      <input
+        class="form-input"
+        placeholder="添加备注（选填）"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+        maxlength="50"
+      />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="submit-btn {{type === 'income' ? 'income-btn' : 'expense-btn'}}" bindtap="onSubmit">
+    <text>保存</text>
+  </view>
+</view>
